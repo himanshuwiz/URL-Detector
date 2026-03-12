@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URL Phishing Detector</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <div class="popup">
+    <header class="header">
+      <div class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        </svg>
+        <span>URL Detector</span>
+      </div>
+      <div class="status" id="status-dot"></div>
+    </header>
+
+    <!-- Account Bar -->
+    <section id="account-section" class="section account-section">
+      <!-- Logged Out State -->
+      <div id="auth-loggedout" class="auth-state">
+        <div class="auth-prompt">
+          <span class="auth-prompt-text">Sign in to sync scans</span>
+          <button id="show-login-btn" class="btn-link">Login</button>
+        </div>
+        <div id="login-form" class="login-form hidden">
+          <input type="email" id="login-email" placeholder="Email" />
+          <input type="password" id="login-password" placeholder="Password" />
+          <div class="login-actions">
+            <button id="login-btn" class="btn-primary btn-sm">Sign In</button>
+            <button id="cancel-login-btn" class="btn-ghost btn-sm">Cancel</button>
+          </div>
+          <div id="login-error" class="login-error hidden"></div>
+        </div>
+      </div>
+      <!-- Logged In State -->
+      <div id="auth-loggedin" class="auth-state hidden">
+        <div class="user-bar">
+          <div class="user-info">
+            <span class="user-avatar" id="user-avatar">H</span>
+            <div class="user-details">
+              <span class="user-name" id="user-name">User</span>
+              <span class="user-tier" id="user-tier">FREE</span>
+            </div>
+          </div>
+          <button id="logout-btn" class="btn-ghost btn-sm">Logout</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Analyze -->
+    <section class="section">
+      <div class="input-group">
+        <input type="text" id="url-input" placeholder="Paste a URL to analyze..." />
+        <button id="analyze-btn" class="btn-primary">Scan</button>
+      </div>
+    </section>
+
+    <!-- Result Card -->
+    <section id="result-section" class="section result-section hidden">
+      <div id="result-card" class="result-card">
+        <div class="result-header">
+          <div class="result-label" id="result-label">SAFE</div>
+          <div class="result-score" id="result-score">0.0</div>
+        </div>
+        <div class="result-url" id="result-url"></div>
+        <div class="result-explanation" id="result-explanation"></div>
+        <a id="result-link" href="#" target="_blank" class="view-full">View Full Analysis →</a>
+      </div>
+    </section>
+
+    <!-- Page Scanner -->
+    <section class="section">
+      <button id="scan-page-btn" class="btn-secondary full-width">
+        🔍 Scan Links on This Page
+      </button>
+    </section>
+
+    <!-- Settings -->
+    <section class="section settings">
+      <label class="toggle-row">
+        <span>Auto-scan pages</span>
+        <input type="checkbox" id="auto-scan" checked />
+        <span class="toggle-slider"></span>
+      </label>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <a href="http://localhost:3000" target="_blank" class="dashboard-link">View Dashboard →</a>
+      <span>Powered by Tri-Model AI Ensemble</span>
+    </footer>
+  </div>
+
+  <!-- Loading overlay -->
+  <div id="loading" class="loading hidden">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Error toast -->
+  <div id="error-toast" class="error-toast hidden"></div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
