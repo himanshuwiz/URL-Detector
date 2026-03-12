@@ -283,13 +283,10 @@ The application follows WCAG AA guidelines:
 4. Add tests if applicable
 5. Submit a pull request
 
-## License
-
-[Your License Here]
 
 ## Support
 
-For questions or issues, please open an issue on GitHub or contact the development team.
+For questions or issues, please open an issue on GitHub or contact the developer.
 
 ---
 
