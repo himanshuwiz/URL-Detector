@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+pydantic
+torch
+transformers
+scikit-learn
+pandas
+numpy
+python-multipart
+tldextract
+datasets
